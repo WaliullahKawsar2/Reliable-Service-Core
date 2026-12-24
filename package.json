@@ -1,0 +1,55 @@
+{
+  "name": "reliable-service-core",
+  "version": "1.0.0",
+  "description": "Transactional order API with durable retries and audited state transitions",
+  "scripts": {
+    "test": "vitest run --dir tests",
+    "build": "tsc",
+    "start": "node dist/src/server.js",
+    "dev": "tsx watch src/server.ts",
+    "lint": "eslint src db tests",
+    "migrate": "node dist/db/migrate.js",
+    "seed": "node dist/db/seed/admin.js",
+    "release": "npm run migrate && npm run seed",
+    "format": "prettier --write src db tests",
+    "check": "npm run lint && npm run build && npm test",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WaliullahKawsar2/Reliable-Service-Core.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/WaliullahKawsar2/Reliable-Service-Core/issues"
+  },
+  "homepage": "https://github.com/WaliullahKawsar2/Reliable-Service-Core#readme",
+  "dependencies": {
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/jwt": "^10.2.10",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "@sinclair/typebox": "^0.34.52",
+    "argon2": "^0.45.3",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.17.0"
+  }
+}
