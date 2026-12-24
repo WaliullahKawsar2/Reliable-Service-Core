@@ -2,6 +2,14 @@
 
 [Repository](https://github.com/WaliullahKawsar2/Reliable-Service-Core) · [Verification suite](tests/integration/api.test.ts) · [Presenter guide](docs/WALKTHROUGH.md) · [Deployment instructions](docs/OPERATIONS.md)
 
+## Verified on Railway
+
+[Live API documentation](https://api-production-4fb304a9.up.railway.app/docs/) · [Readiness](https://api-production-4fb304a9.up.railway.app/ready) · [Deployed application source](https://github.com/WaliullahKawsar2/Reliable-Service-Core/commit/0e72ec71d176f3c1acec04835e0667edfe9a32a9)
+
+The rookieCoders production service passed all 12 HTTP endpoints using `node scripts/verify-api.mjs railway`. The [test guide](TESTING.md) covers both roles. Health and storage readiness returned 200. Registration returned 201. Login and refresh returned 200. The order test rejected malformed JSON and empty items, created one order, replayed it and rejected a conflicting request. Both list and detail returned 200.
+
+A customer received 403 on the status update. The administrator confirmed the order, a stale update returned 409, and the customer cancelled it. Admin history contained PENDING, CONFIRMED and CANCELLED. Retrying creation returned CANCELLED. Logout returned 204 and the previous access and refresh tokens both returned 401. The restart test below ran locally.
+
 ## Verified locally
 
 Windows, Node.js 22.17.0 and PostgreSQL 17 in Docker Compose. Use the [setup commands](README.md) to reproduce. Run `npm run check` for linting, compilation and the tests. The recorded run reported 2 test files and 13 passing tests. The lifecycle test exercises every pair of states under both roles. The integration suite uses real PostgreSQL transactions.
@@ -45,7 +53,7 @@ A database read confirmed the order at version 2 with two history entries. The s
 
 **Worked.** A single database transaction protects order creation, and the same mechanism protects status and audit changes. The smoke script can repeat the lost-response scenario without showing credentials.
 
-**Failed or incomplete.** The first test run exposed an OpenAPI path mismatch and duplicate test discovery. Both were corrected. Railway authentication was unavailable during local verification. No Railway result or video is claimed here.
+**Failed or incomplete.** The first test run exposed an OpenAPI path mismatch and duplicate test discovery. Both were corrected. The initial Railway deployment passed process health while readiness returned 503. Running the repeatable migrations and seed before API startup restored readiness. The walkthrough video is supplied separately when recorded.
 
 **Next improvements.** Verify the proxy configuration and distributed request limits, add automated retention for expired session data, and rehearse recovery from backups. The [security notes](docs/SECURITY.md) describe token theft and trust boundaries.
 

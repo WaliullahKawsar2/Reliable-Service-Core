@@ -1,5 +1,7 @@
 # Test all 12 API endpoints
 
+**Hosted service** [Swagger UI](https://api-production-4fb304a9.up.railway.app/docs/) · [OpenAPI](https://api-production-4fb304a9.up.railway.app/openapi.json). In Postman set `baseUrl` to `https://api-production-4fb304a9.up.railway.app`. Use the private Railway credentials for admin steps.
+
 This guide uses a disposable customer and an administrator. The automatic check leaves one cancelled order and its audit trail per successful run. Use synthetic data. Keep passwords and tokens out of screenshots, commits and shared Postman collections.
 
 ## Quick verification

@@ -1,5 +1,7 @@
 # Reliable Service Core
 
+[Live Swagger UI](https://api-production-4fb304a9.up.railway.app/docs/) · [Hosted readiness](https://api-production-4fb304a9.up.railway.app/ready)
+
 **[Test all 12 endpoints](TESTING.md)** with one command or follow the Postman and Swagger walkthrough.
 
 A TypeScript order API for a simple failure case. PostgreSQL commits an order, but the client loses the HTTP response. Retrying the same purchase returns the saved order, even after the app restarts or an administrator cancels it.
