@@ -1,4 +1,5 @@
 import type { FastifyError, FastifyReply, FastifyRequest } from "fastify";
+import { passwordRule } from "../modules/auth/auth.schemas.js";
 export class Problem extends Error {
   constructor(
     public status: number,
@@ -29,6 +30,12 @@ export function handleError(
     message = [e.validationContext, issue.instancePath, issue.message]
       .filter(Boolean)
       .join(" ");
+    if (
+      issue.instancePath === "/password" &&
+      req.routeOptions.url === "/v1/auth/register"
+    ) {
+      message = "Invalid password. " + passwordRule;
+    }
   } else if (e.statusCode && e.statusCode >= 400 && e.statusCode < 500) {
     status = e.statusCode;
     const messages: Record<number, string> = {

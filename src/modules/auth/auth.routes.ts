@@ -2,7 +2,13 @@ import type { FastifyInstance } from "fastify";
 import { Type as T } from "@sinclair/typebox";
 import { authenticate } from "../../middlewares/authenticate.js";
 import * as handlers from "./auth.controller.js";
-import { credentials, refreshBody, tokens } from "./auth.schemas.js";
+import {
+  registration,
+  loginBody,
+  passwordRule,
+  refreshBody,
+  tokens,
+} from "./auth.schemas.js";
 export async function authRoutes(app: FastifyInstance) {
   const tags = ["Authentication"];
   const config = { rateLimit: { max: 10, timeWindow: "1 minute" } };
@@ -12,7 +18,12 @@ export async function authRoutes(app: FastifyInstance) {
       config,
       schema: {
         tags,
-        body: credentials,
+        summary: "Register a customer",
+        description:
+          "Password requirements: " +
+          passwordRule +
+          " Invalid input returns 422 before an account is created.",
+        body: registration,
         response: {
           201: T.Object({
             id: T.String(),
@@ -26,7 +37,15 @@ export async function authRoutes(app: FastifyInstance) {
   );
   app.post(
     "/login",
-    { config, schema: { tags, body: credentials, response: { 200: tokens } } },
+    {
+      config,
+      schema: {
+        tags,
+        summary: "Sign in with your existing password",
+        body: loginBody,
+        response: { 200: tokens },
+      },
+    },
     handlers.login,
   );
   app.post(

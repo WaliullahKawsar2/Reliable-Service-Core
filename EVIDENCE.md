@@ -4,7 +4,7 @@
 
 ## Verified locally
 
-Windows, Node.js 22.17.0 and PostgreSQL 17 in Docker Compose. Use the [setup commands](README.md) to reproduce. Run `npm run check` for linting, compilation and the tests. The recorded run reported 2 test files and 12 passing tests. The lifecycle test exercises every pair of states under both roles. The integration suite uses real PostgreSQL transactions.
+Windows, Node.js 22.17.0 and PostgreSQL 17 in Docker Compose. Use the [setup commands](README.md) to reproduce. Run `npm run check` for linting, compilation and the tests. The recorded run reported 2 test files and 13 passing tests. The lifecycle test exercises every pair of states under both roles. The integration suite uses real PostgreSQL transactions.
 
 | Check | Observed result |
 | --- | --- |

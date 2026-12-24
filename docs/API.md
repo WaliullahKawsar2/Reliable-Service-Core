@@ -6,8 +6,8 @@ Start with [interactive OpenAPI](http://localhost:3000/docs/) for editable schem
 
 | Method and path | Body | Result |
 | --- | --- | --- |
-| POST /v1/auth/register | email and password (12–128 characters) | 201 with id, normalized email and CUSTOMER role |
-| POST /v1/auth/login | email and password | 200 with accessToken, refreshToken, expiresIn in seconds |
+| POST /v1/auth/register | email and password (12–128 characters, no leading or trailing whitespace) | 201 with id, normalized email and CUSTOMER role. Invalid input returns 422 before saving. |
+| POST /v1/auth/login | email and existing password, exactly as registered | 200 with accessToken, refreshToken, expiresIn in seconds. Incorrect credentials return 401. |
 | POST /v1/auth/refresh | refreshToken | 200 with a new pair. Discard the old refresh token. |
 | POST /v1/auth/logout | No body. Send bearer authorization. | 204 and session revoked |
 

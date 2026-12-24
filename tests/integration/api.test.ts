@@ -313,3 +313,39 @@ test("expired database sessions cannot refresh or access orders", async () => {
   expect((await call("GET", endpoint, pair.accessToken)).statusCode).toBe(401);
   expect((await refresh(pair.refreshToken)).statusCode).toBe(401);
 });
+test("registration validates before saving and login checks the existing password", async () => {
+  await app.close();
+  app = await buildApp({ url, secret });
+  const email = randomUUID() + "@example.test";
+  const signup = (password: string) =>
+    call("POST", "/v1/auth/register", "", { email, password });
+  for (const value of [
+    "a".repeat(11),
+    " ".repeat(12),
+    " " + "a".repeat(11),
+    "a".repeat(11) + " ",
+    "a".repeat(129),
+  ]) {
+    const result = await signup(value);
+    expect(result.statusCode).toBe(422);
+    expect(result.json().error.message).toContain("12–128");
+  }
+  expect(
+    (await app.db.query("SELECT 1 FROM users WHERE email=$1", [email]))
+      .rowCount,
+  ).toBe(0);
+  const valid = "a good phrase".slice(0, 12);
+  expect((await signup(valid)).statusCode).toBe(201);
+  const signin = (password: string) =>
+    call("POST", "/v1/auth/login", "", { email, password });
+  expect((await signin(valid)).statusCode).toBe(200);
+  expect((await signin("short")).statusCode).toBe(401);
+  const max = {
+    email: randomUUID() + "@example.test",
+    password: "x".repeat(128),
+  };
+  expect((await call("POST", "/v1/auth/register", "", max)).statusCode).toBe(
+    201,
+  );
+  expect((await call("POST", "/v1/auth/login", "", max)).statusCode).toBe(200);
+});
