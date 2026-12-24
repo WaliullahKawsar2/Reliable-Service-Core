@@ -161,11 +161,37 @@ test("a cancellation races processing without duplicate events", async () => {
     replay.json().version,
   );
 });
-test("audit failure rolls back the status and version", async () => {
-  const id = (
-    await call("POST", endpoint, alice, { items }, randomUUID())
-  ).json().id;
+test("audit failure rolls back, retry commits once and stale replay fails", async () => {
+  const created = await call("POST", endpoint, alice, { items }, randomUUID());
+  expect(created.statusCode).toBe(201);
+  const { id } = created.json();
+  console.log("POST", created.statusCode, id);
   const path = endpoint + "/" + id;
+  const verify = async (version: number) => {
+    const order = await call("GET", path, alice);
+    const history = await call("GET", path + "/history", admin);
+    expect(order.statusCode).toBe(200);
+    expect(history.statusCode).toBe(200);
+    const events = [
+      { version: 1, status: "PENDING" },
+      { version: 2, previousStatus: "PENDING", status: "CONFIRMED" },
+    ].slice(0, version);
+    expect(order.json()).toMatchObject({
+      id,
+      version,
+      status: events[version - 1].status,
+    });
+    expect(history.json()).toMatchObject(events);
+    console.log(
+      "GET",
+      order.statusCode,
+      order.json().status,
+      "v" + order.json().version,
+      "history",
+      history.json().length,
+    );
+  };
+  await verify(1);
   const advance = () =>
     call("PATCH", path + "/status", admin, {
       expectedVersion: 1,
@@ -182,15 +208,34 @@ test("audit failure rolls back the status and version", async () => {
   );
   try {
     const response = await advance();
+    console.log(
+      "PATCH v1 (fault enabled)",
+      response.statusCode,
+      response.json().error.code,
+    );
     expect(response.statusCode).toBe(500);
+    expect(response.json().error.code).toBe("INTERNAL_ERROR");
     expect(response.body).not.toContain(constraint);
-    expect((await call("GET", path, alice)).json().version).toBe(1);
+    await verify(1);
   } finally {
     await app.db.query(
       "ALTER TABLE order_status_history DROP CONSTRAINT " + constraint,
     );
   }
-  expect((await advance()).statusCode).toBe(200);
+  const retry = await advance();
+  console.log(
+    "PATCH v1 (fault removed)",
+    retry.statusCode,
+    retry.json().status,
+  );
+  expect(retry.statusCode).toBe(200);
+  expect(retry.json()).toMatchObject({ id, status: "CONFIRMED", version: 2 });
+  await verify(2);
+  const stale = await advance();
+  console.log("PATCH v1 (stale)", stale.statusCode, stale.json().error.code);
+  expect(stale.statusCode).toBe(409);
+  expect(stale.json().error.code).toBe("VERSION_CONFLICT");
+  await verify(2);
 });
 test("rejects forged credentials, cookie-only requests, foreign origins and role injection", async () => {
   expect((await call("GET", endpoint, alice + "forged")).statusCode).toBe(401);

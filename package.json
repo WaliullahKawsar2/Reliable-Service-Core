@@ -4,6 +4,7 @@
   "description": "Transactional order API with durable retries and audited state transitions",
   "scripts": {
     "test": "vitest run --dir tests",
+    "test:recovery": "vitest run tests/integration/api.test.ts -t \"audit failure\" --reporter=verbose --silent=false",
     "build": "tsc",
     "start": "node dist/src/server.js",
     "dev": "tsx watch src/server.ts",

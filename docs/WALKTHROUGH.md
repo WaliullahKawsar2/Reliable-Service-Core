@@ -1,12 +1,18 @@
 # Presenter guide
 
+## Recorded recovery chapter · 03:08–03:33
+
+The exported video ends with a local PostgreSQL integration test. For a live demonstration, follow the [recovery setup](FAILURE-RECOVERY.md) and run `npm run test:recovery`. Keep the first PATCH and its 500 visible. Compare the reads immediately before and after it. Both show one creation event and a pending order at version 1.
+
+Explain why the retry still uses version 1. Removing the fault lets confirmation commit once. The same request now conflicts because the order is already at version 2. Point out that the final history count stays at two. A database rollback cannot undo an external charge.
+
 ## Before recording
 
 Use the [setup instructions](../README.md) and [system diagram](SYSTEM.md). Run the full test suite first. Use synthetic accounts. Close password managers and private tabs. Avoid displaying .env, bearer tokens, refresh responses, administrator credentials or raw deployment logs.
 
 Prepare three views. Open this repository at the system diagram, a terminal with the smoke check, and a terminal with passed tests. Prepare Railway in a separate private window if demonstrating a deployed restart. Label the environment accurately. Record last, after the tested revision and its evidence are ready.
 
-## A five-minute walkthrough
+## Optional five-minute live walkthrough
 
 ### 0:00–0:40 · Start with a lost response
 

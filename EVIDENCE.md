@@ -2,6 +2,27 @@
 
 [Repository](https://github.com/WaliullahKawsar2/Reliable-Service-Core) · [Verification suite](tests/integration/api.test.ts) · [Presenter guide](docs/WALKTHROUGH.md) · [Deployment instructions](docs/OPERATIONS.md)
 
+## Failed confirmation and recovery
+
+Local Docker PostgreSQL 17, Fastify injection. [Reproduce the test and review remaining risks](docs/FAILURE-RECOVERY.md). The recorded walkthrough shows this sequence at 03:08–03:33. The injected failure ran locally only.
+
+Selected stdout from `npm run test:recovery` in execution order, with repeated Vitest headings omitted.
+
+```text
+POST 201 1a53577d-ea61-497e-8ea0-315c0b2b8619
+GET 200 PENDING v1 history 1
+PATCH v1 (fault enabled) 500 INTERNAL_ERROR
+GET 200 PENDING v1 history 1
+PATCH v1 (fault removed) 200 CONFIRMED
+GET 200 CONFIRMED v2 history 2
+PATCH v1 (stale) 409 VERSION_CONFLICT
+GET 200 CONFIRMED v2 history 2
+Test Files  1 passed (1)
+Tests  1 passed | 11 skipped (12)
+```
+
+The focused filter selected one integration test. The separate `npm run check` run passed ESLint, TypeScript compilation and all 13 tests across two files. The expanded test replaces the earlier rollback-only checks.
+
 ## Verified on Railway
 
 [Live API documentation](https://api-production-4fb304a9.up.railway.app/docs/) · [Readiness](https://api-production-4fb304a9.up.railway.app/ready) · [Deployed application source](https://github.com/WaliullahKawsar2/Reliable-Service-Core/commit/0e72ec71d176f3c1acec04835e0667edfe9a32a9)
@@ -53,7 +74,7 @@ A database read confirmed the order at version 2 with two history entries. The s
 
 **Worked.** A single database transaction protects order creation, and the same mechanism protects status and audit changes. The smoke script can repeat the lost-response scenario without showing credentials.
 
-**Failed or incomplete.** The first test run exposed an OpenAPI path mismatch and duplicate test discovery. Both were corrected. The initial Railway deployment passed process health while readiness returned 503. Running the repeatable migrations and seed before API startup restored readiness. The walkthrough video is supplied separately when recorded.
+**Failed or incomplete.** The first test run exposed an OpenAPI path mismatch and duplicate test discovery. Both were corrected. The initial Railway deployment passed process health while readiness returned 503. Running the repeatable migrations and seed before API startup restored readiness. The video is a separate local export.
 
 **Next improvements.** Verify the proxy configuration and distributed request limits, add automated retention for expired session data, and rehearse recovery from backups. The [security notes](docs/SECURITY.md) describe token theft and trust boundaries.
 
