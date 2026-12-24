@@ -13,7 +13,8 @@
     "release": "npm run migrate && npm run seed",
     "format": "prettier --write src db tests",
     "check": "npm run lint && npm run build && npm test",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "prestart": "npm run release"
   },
   "repository": {
     "type": "git",
