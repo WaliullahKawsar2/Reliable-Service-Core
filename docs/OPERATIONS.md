@@ -21,6 +21,8 @@ Use `docker compose stop` and `docker compose up -d --wait` to stop and resume. 
 
 ## Railway release
 
+For the existing project, follow [the in-place restart procedure](DEPLOYMENT.md). The provisioning steps below apply to a fresh installation only.
+
 1. Connect the [repository](https://github.com/WaliullahKawsar2/Reliable-Service-Core) and create a PostgreSQL service in the same project. Add the [DATABASE_URL reference](https://docs.railway.com/databases/postgresql) to the API service.
 2. Configure the signing secret and admin credentials in Railway variables. Use a dedicated administrator address. Keep secrets out of the repository and screenshots.
 3. Review [railway.json](../railway.json). Build TypeScript with development dependencies installed. Run migrations and the admin seed in the [pre-deploy step](https://docs.railway.com/deployments/pre-deploy-command). A failure should stop promotion. Start the compiled API with npm start.

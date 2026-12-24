@@ -1,5 +1,7 @@
 # Reliable Service Core
 
+**[Live Railway restart results](docs/RESTART-RECOVERY.md)** · [Deployment](docs/DEPLOYMENT.md) · [Budget](docs/BUDGET.md) · [Design decisions](docs/DESIGN-DECISIONS.md) · [Download the deployment walkthrough](https://github.com/WaliullahKawsar2/Reliable-Service-Core/releases/download/railway-recovery/Railway.mp4)
+
 [Live Swagger UI](https://api-production-4fb304a9.up.railway.app/docs/) · [Hosted readiness](https://api-production-4fb304a9.up.railway.app/ready)
 
 **[Test all 12 endpoints](TESTING.md)** with one command or follow the Postman and Swagger walkthrough.

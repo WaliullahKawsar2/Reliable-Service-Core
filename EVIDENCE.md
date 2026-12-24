@@ -1,5 +1,9 @@
 # Verification and handoff
 
+## Railway API restart
+
+On 24 December 2026 the first healthy pair of probes after interruption arrived 21.6 seconds after the restart request. One timeout and four HTTP 502 responses per endpoint preceded recovery. The same cancelled order survived, including its creation timestamp. Both revoked credentials failed. [Read the timeline and smoke output](docs/RESTART-RECOVERY.md), [budget limitations](docs/BUDGET.md) and [design tradeoffs](docs/DESIGN-DECISIONS.md). [Download the walkthrough](https://github.com/WaliullahKawsar2/Reliable-Service-Core/releases/download/railway-recovery/Railway.mp4).
+
 [Repository](https://github.com/WaliullahKawsar2/Reliable-Service-Core) · [Verification suite](tests/integration/api.test.ts) · [Presenter guide](docs/WALKTHROUGH.md) · [Deployment instructions](docs/OPERATIONS.md)
 
 ## Failed confirmation and recovery
@@ -74,7 +78,7 @@ A database read confirmed the order at version 2 with two history entries. The s
 
 **Worked.** A single database transaction protects order creation, and the same mechanism protects status and audit changes. The smoke script can repeat the lost-response scenario without showing credentials.
 
-**Failed or incomplete.** The first test run exposed an OpenAPI path mismatch and duplicate test discovery. Both were corrected. The initial Railway deployment passed process health while readiness returned 503. Running the repeatable migrations and seed before API startup restored readiness. The video is a separate local export.
+**Failed or incomplete.** The first test run exposed an OpenAPI path mismatch and duplicate test discovery. Both were corrected. The initial Railway deployment passed process health while readiness returned 503. Running the repeatable migrations and seed before API startup restored readiness. Railway denied access to billing reports. No alternative hosting was used for the API restart.
 
 **Next improvements.** Verify the proxy configuration and distributed request limits, add automated retention for expired session data, and rehearse recovery from backups. The [security notes](docs/SECURITY.md) describe token theft and trust boundaries.
 
