@@ -1,5 +1,7 @@
 # Reliable Service Core
 
+**[Test all 12 endpoints](TESTING.md)** with one command or follow the Postman and Swagger walkthrough.
+
 A TypeScript order API for a simple failure case. PostgreSQL commits an order, but the client loses the HTTP response. Retrying the same purchase returns the saved order, even after the app restarts or an administrator cancels it.
 
 [System design](docs/SYSTEM.md) · [API and examples](docs/API.md) · [Operations](docs/OPERATIONS.md) · [Security](docs/SECURITY.md) · [Presenter notes](docs/WALKTHROUGH.md) · [Evidence](EVIDENCE.md)
